@@ -15,23 +15,34 @@
 //     console.log(data)
 // })
 
-const {Telegraf}=require('telegraf')
 
-const callai=require('./gemini')
-let dotenv=require('dotenv')
-dotenv.config()
-let bot=new Telegraf(process.env.TOKEN)
-bot.start((ctx)=>{
-    ctx.reply('Hi, there im a sece student bot')
-})
-bot.command('location',(ctx)=>{
-    ctx.replyWithLocation(10.82696,77.06015)
-})
-bot.on('text',async (ctx)=>{
-    let text=ctx.message.text
-    let response = await callai(text)
-    //console.log(response)
-    await ctx.reply(response)
-})
-bot.launch()
-console.log("bot started")
+
+
+let dotenv = require('dotenv');
+dotenv.config();
+
+const { Telegraf } = require('telegraf');
+const callai = require('./gemini');
+
+let bot = new Telegraf(process.env.TOKEN);
+
+bot.start((ctx) => {
+    ctx.reply('Hi, there! I am a SECE counsellor bot');
+});
+
+bot.command('location', (ctx) => {
+    ctx.replyWithLocation(10.82696, 77.0601);
+});
+
+bot.on('text', async (ctx) => {
+    try {
+        let response = await callai(ctx.message.text);
+        await ctx.reply(response);
+    } catch (error) {
+        console.log(error);
+        await ctx.reply('Something went wrong');
+    }
+});
+
+bot.launch();
+console.log('Bot started');

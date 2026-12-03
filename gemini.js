@@ -1,6 +1,6 @@
 const {GoogleGenAI} = require("@google/genai");
-let dotenv=require('dotenv')
-dotenv.config()
+// let dotenv=require('dotenv')
+// dotenv.config()
 const ai = new GoogleGenAI({apiKey:process.env.GEMINIAPIKEYSECE});
 let callai=async (query)=>{
     const interaction = await ai.interactions.create({
